@@ -243,6 +243,7 @@
         "Node name for S&R": "H3LockPixelEncode"
       },
       "widgets_values": [
+        "Picture 1",
         "Repaint <Picture 1> as a lineless flat bucket-color illustration, using <Picture 2> only as the fixed color and rendering-style reference. Use every line in <Picture 1> as an invisible region boundary and structural guide. Preserve the exact positions of all boundaries, shapes, proportions, pose, expression, and composition from <Picture 1>. Fill each enclosed region with one clean uniform flat color matching the palette and region-color choices of <Picture 2>. The final image must contain no black outlines and no visible line art. Remove the visible strokes without moving, expanding, shrinking, smoothing, merging, or redrawing the regions they define. Do not transfer geometry or composition from <Picture 2>. Do not add shading, gradients, highlights, shadows, textures, hatching, brush strokes, lighting effects, or new details. Produce only crisp lineless flat color regions on the original background.",
         "32",
         "edge",

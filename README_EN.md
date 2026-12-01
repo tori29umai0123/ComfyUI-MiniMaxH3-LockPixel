@@ -2,7 +2,7 @@
 
 **English** | [日本語](README_JA.md)
 
-A ComfyUI custom node that reduces pixel drift in local MiniMax-H3-Image editing. It keeps Picture 1 at its native resolution and matches the reference-latent grid to the generated-latent grid. It can be used for color edits, style transfer, line-art tasks, and other image edits; it is not limited to bucket fill. It does not support p-h3-image or video models.
+A ComfyUI custom node that reduces pixel drift in local MiniMax-H3-Image editing. It keeps the selected Picture at its native resolution and matches the reference-latent grid to the generated-latent grid. It can be used for color edits, style transfer, line-art tasks, and other image edits; it is not limited to bucket fill. It does not support p-h3-image or video models.
 
 The image below is one sample task using lineless bucket-fill conversion, not a limitation of the node.
 
@@ -31,7 +31,8 @@ Restart ComfyUI. There are no additional dependencies. A ComfyUI version contain
 
 Replace the Conditioning node in the official MiniMax-H3-Image edit template with `H3 LockPixel Encode`.
 
-- Connect Picture 1 directly from `Load Image`; do not resize it before or after the LockPixel path
+- Connect the image to align directly from `Load Image`; do not resize it before or after the LockPixel path
+- Choose the Picture whose pixels should be aligned with `lock_picture`. The selected image defines the generation size and Crop Back geometry
 - Connect `positive` to KSampler positive
 - Connect `latent` to KSampler latent_image
 - Connect KSampler → VAE Decode → `H3 LockPixel Crop Back` → Save Image
@@ -39,12 +40,11 @@ Replace the Conditioning node in the official MiniMax-H3-Image edit template wit
 - For pixel alignment, use `alignment: 32`, `padding: edge`, `sampler_start: empty`, and `resolution_mode: pad_only`
 - Do not round source dimensions externally. Internal padding is added only to the right and bottom, then removed by Crop Back
 
-`resize_fit` breaks one-to-one pixel correspondence. Encoding Picture 1 at native resolution uses more VRAM than the default Conditioning node. Input is limited to one RGB image and 20 MP.
+`resize_fit` breaks one-to-one pixel correspondence. Encoding the selected image at native resolution uses more VRAM than the default Conditioning node. Input is limited to one RGB image and 20 MP.
 
 ## Sample workflows
 
 - [`H3_LockPixel_Edit.json`](workflows/H3_LockPixel_Edit.json): no LoRA required; follows Picture 1 regions while applying the fixed lineless bucket-fill style from Picture 2
-- [`H3_LockPixel_VAE_Probe.json`](workflows/H3_LockPixel_VAE_Probe.json): VAE round-trip comparison without CLIP or DiT
 
 Drop a JSON file onto the ComfyUI canvas, then select the model files and input images installed on your system.
 

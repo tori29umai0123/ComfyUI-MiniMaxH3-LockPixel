@@ -2,7 +2,7 @@
 
 [English](README_EN.md) | **日本語**
 
-MiniMax-H3-Imageのローカル画像編集で発生するピクセルずれを抑えるComfyUIカスタムノードです。Picture 1をリサイズせず、参照latentと生成latentの空間gridを一致させます。色変更、画風変換、線画処理など編集内容を限定せず使用できます。p-h3-imageと動画モデルには対応していません。
+MiniMax-H3-Imageのローカル画像編集で発生するピクセルずれを抑えるComfyUIカスタムノードです。選択したPictureをリサイズせず、参照latentと生成latentの空間gridを一致させます。色変更、画風変換、線画処理など編集内容を限定せず使用できます。p-h3-imageと動画モデルには対応していません。
 
 以下は用途を限定する仕様ではなく、線なしバケツ塗り変換を使ったサンプルタスクです。
 
@@ -31,7 +31,8 @@ ComfyUIを再起動してください。追加依存はありません。`MiniMa
 
 公式MiniMax-H3-Image編集テンプレートのConditioningを`H3 LockPixel Encode`に置き換えます。
 
-- Picture 1は`Load Image`から直接接続し、前後にresizeを入れない
+- ピクセル一致させる画像は`Load Image`から直接接続し、前後にresizeを入れない
+- `lock_picture`でピクセル位置を一致させるPictureを選ぶ。選択画像が生成サイズとCrop Backの基準になります
 - `positive`をKSamplerのpositiveへ接続
 - `latent`をKSamplerのlatent_imageへ接続
 - KSampler → VAE Decode → `H3 LockPixel Crop Back` → Save Image
@@ -39,12 +40,11 @@ ComfyUIを再起動してください。追加依存はありません。`MiniMa
 - 位置保持には`alignment: 32`、`padding: edge`、`sampler_start: empty`、`resolution_mode: pad_only`を使用
 - 元画像が32の倍数でなくても外部で丸めない。右・下のpaddingはノード内で追加・除去されます
 
-`resize_fit`は1:1画素対応を失います。Picture 1を元解像度のままVAE encodeするため、標準ConditioningよりVRAM消費が増えます。単一RGB画像、最大20 MPです。
+`resize_fit`は1:1画素対応を失います。選択画像を元解像度のままVAE encodeするため、標準ConditioningよりVRAM消費が増えます。単一RGB画像、最大20 MPです。
 
 ## サンプルワークフロー
 
 - [`H3_LockPixel_Edit.json`](workflows/H3_LockPixel_Edit.json): LoRAなし。Picture 1の領域に従い、Picture 2の線なしバケツ塗りスタイルへ変換するサンプル
-- [`H3_LockPixel_VAE_Probe.json`](workflows/H3_LockPixel_VAE_Probe.json): CLIP/DiTを使わないVAE往復比較
 
 JSONをComfyUIキャンバスへドロップし、モデル名と入力画像を環境に合わせて選び直してください。
 

@@ -50,20 +50,13 @@ def encode_ref(vae, image):
 class H3LockPixelEncode:
     @classmethod
     def INPUT_TYPES(cls):
-        return {'required': {'clip': ('CLIP',), 'vae': ('VAE',), 'image_1': ('IMAGE',), 'prompt': ('STRING', {'multiline': True, 'default': 'Edit <Picture 1>. Preserve the exact composition and geometry.'}), 'alignment': (['32','64','128'],), 'padding': (['edge','white','black'],), 'sampler_start': (['empty','encoded'],), 'width': ('INT', {'default': 0, 'min': 0, 'max': 16384, 'step': 1}), 'height': ('INT', {'default': 0, 'min': 0, 'max': 16384, 'step': 1}), 'resolution_mode': (['pad_only','resize_fit'],)}, 'optional': {f'image_{i}': ('IMAGE',) for i in range(2,10)}}
+        return {'required': {'clip': ('CLIP',), 'vae': ('VAE',), 'image_1': ('IMAGE',), 'lock_picture': ([f'Picture {i}' for i in range(1,10)],), 'prompt': ('STRING', {'multiline': True, 'default': 'Edit <Picture 1>. Preserve the exact composition and geometry.'}), 'alignment': (['32','64','128'],), 'padding': (['edge','white','black'],), 'sampler_start': (['empty','encoded'],), 'width': ('INT', {'default': 0, 'min': 0, 'max': 16384, 'step': 1}), 'height': ('INT', {'default': 0, 'min': 0, 'max': 16384, 'step': 1}), 'resolution_mode': (['pad_only','resize_fit'],)}, 'optional': {f'image_{i}': ('IMAGE',) for i in range(2,10)}}
     RETURN_TYPES = ('CONDITIONING','LATENT','H3_LOCKPIXEL_GEOMETRY')
     RETURN_NAMES = ('positive','latent','geometry')
     FUNCTION = 'encode'
     CATEGORY = CATEGORY
-    def encode(self, clip, vae, image_1, prompt, alignment='32', padding='edge', sampler_start='empty', width=0, height=0, resolution_mode='pad_only', **kwargs):
-        canvas = prepare_canvas(image_1, width, height, resolution_mode, padding)
-        padded, geometry = pad_image(canvas, int(alignment), padding)
-        h,w,ph,pw = geometry
-        if ph*pw > 20_000_000:
-            raise ValueError('Padded canvas exceeds 20 MP safety limit. Crop externally or use a smaller input.')
-        refs = [encode_ref(vae,padded)]
-        # Preserve standard VL preprocessing; only the primary spatial reference bypasses resizing.
-        vision = [_resize_to(padded, _size_short_edge(pw,ph,1024,1024))]
+    def encode(self, clip, vae, image_1, lock_picture, prompt, alignment='32', padding='edge', sampler_start='empty', width=0, height=0, resolution_mode='pad_only', **kwargs):
+        images = [image_1]
         for i in range(2,10):
             img = kwargs.get(f'image_{i}')
             if img is None:
@@ -72,12 +65,34 @@ class H3LockPixelEncode:
                 break
             if img.shape[0] != 1:
                 raise ValueError('Each reference must contain one image.')
+            images.append(img)
+        try:
+            lock_index = int(lock_picture.removeprefix('Picture ')) - 1
+        except (AttributeError, ValueError):
+            raise ValueError(f'Unknown lock picture: {lock_picture}') from None
+        if not 0 <= lock_index < len(images):
+            raise ValueError(f'{lock_picture} is not connected. Connect image_{lock_index + 1} or select an available Picture.')
+
+        canvas = prepare_canvas(images[lock_index], width, height, resolution_mode, padding)
+        padded, geometry = pad_image(canvas, int(alignment), padding)
+        h,w,ph,pw = geometry
+        if ph*pw > 20_000_000:
+            raise ValueError('Padded canvas exceeds 20 MP safety limit. Crop externally or use a smaller input.')
+        refs = []
+        vision = []
+        for i, img in enumerate(images):
+            if i == lock_index:
+                ref_image = padded
+                vh, vw = padded.shape[1:3]
+                vision.append(_resize_to(padded, _size_short_edge(vw,vh,1024,1024)))
+                refs.append(encode_ref(vae, ref_image))
+                continue
             ih,iw = img.shape[1:3]
             vision.append(_resize_to(img, _size_short_edge(iw,ih,1024,1024)))
             refs.append(encode_ref(vae,_resize_to(img,_size_short_edge(iw,ih,1024,2048))))
         cond = clip.encode_from_tokens_scheduled(clip.tokenize(prompt, images=vision, picture_label='Picture %d: '))
         cond = node_helpers.conditioning_set_values(cond, {'minimax_refs':refs})
-        z = refs[0]['latent']
+        z = refs[lock_index]['latent']
         start = torch.zeros(z.shape, device=mm.intermediate_device()) if sampler_start == 'empty' else z.clone()
         return cond, {'samples':start}, geometry
 
