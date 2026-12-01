@@ -2,9 +2,11 @@
 
 [English](README_EN.md) | **日本語**
 
-MiniMax-H3-ImageでPicture 1をリサイズせず、生成latentと同じ空間gridに固定するComfyUIカスタムノードです。p-h3-imageと動画モデルには対応していません。
+MiniMax-H3-Imageのローカル画像編集で発生するピクセルずれを抑えるComfyUIカスタムノードです。Picture 1をリサイズせず、参照latentと生成latentの空間gridを一致させます。色変更、画風変換、線画処理など編集内容を限定せず使用できます。p-h3-imageと動画モデルには対応していません。
 
-![線なしバケツ塗りの入力・生成・位置確認](assets/x_lineless_workflow_result.png)
+以下は用途を限定する仕様ではなく、線なしバケツ塗り変換を使ったサンプルタスクです。
+
+![サンプルタスクの入力・生成・位置確認](assets/x_lineless_workflow_result.png)
 
 ## 検証結果
 
@@ -14,7 +16,7 @@ RTX 5090、ComfyUI 0.46.0で、同一画像・厳格プロンプト・seed 42・
 - 標準 MiniMax H3 Image Conditioning: `17.801 px`
 - RoPE変更あり／なし: ともに `0.955 px`
 
-RoPE実験には追加効果がなかったため削除しました。位置保持にはH3 LockPixel Encodeと、輪郭変更を禁止する明確なプロンプトの両方が必要です。結果は別画像・別モデルでの保証ではありません。
+RoPE実験には追加効果がなかったため削除しました。輪郭を変えない編集では、H3 LockPixel Encodeに加えて輪郭変更を禁止する明確なプロンプトが有効でした。プロンプトは実行する編集タスクに合わせて変更できます。結果は別画像・別モデルでの保証ではありません。
 
 ## インストール
 
@@ -39,7 +41,7 @@ ComfyUIを再起動してください。追加依存はありません。`MiniMa
 
 `resize_fit`は1:1画素対応を失います。Picture 1を元解像度のままVAE encodeするため、標準ConditioningよりVRAM消費が増えます。単一RGB画像、最大20 MPです。
 
-## ワークフロー
+## サンプルワークフロー
 
 - [`H3_LockPixel_Edit.json`](workflows/H3_LockPixel_Edit.json): LoRAなし。Picture 1の領域に従い、Picture 2の線なしバケツ塗りスタイルへ変換するサンプル
 - [`H3_LockPixel_VAE_Probe.json`](workflows/H3_LockPixel_VAE_Probe.json): CLIP/DiTを使わないVAE往復比較
