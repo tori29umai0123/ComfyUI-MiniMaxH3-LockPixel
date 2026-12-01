@@ -48,7 +48,7 @@ Replace the Conditioning node in the official MiniMax-H3-Image edit template wit
 
 Drop a JSON file onto the ComfyUI canvas, then select the model files and input images installed on your system.
 
-To reproduce the included sample, copy [`assets/input_picture_1_lineart.png`](assets/input_picture_1_lineart.png) and [`assets/input_picture_2_style.png`](assets/input_picture_2_style.png) into `ComfyUI/input`. No LoRA is required. The generated result is included as [`assets/output_lineless_no_lora.png`](assets/output_lineless_no_lora.png).
+To reproduce the included sample, copy [`assets/input_picture_1_lineart.png`](assets/input_picture_1_lineart.png) and [`assets/input_picture_2_style.png`](assets/input_picture_2_style.png) into `ComfyUI/input`. No LoRA is required. The LockPixel result is [`assets/output_lineless_no_lora.png`](assets/output_lineless_no_lora.png); the same run with default Conditioning is included as [`assets/output_lineless_default_bad.png`](assets/output_lineless_default_bad.png).
 
 ## Test
 

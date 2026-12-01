@@ -48,7 +48,7 @@ ComfyUIを再起動してください。追加依存はありません。`MiniMa
 
 JSONをComfyUIキャンバスへドロップし、モデル名と入力画像を環境に合わせて選び直してください。
 
-サンプルと同じ入力を使う場合は、[`assets/input_picture_1_lineart.png`](assets/input_picture_1_lineart.png)と[`assets/input_picture_2_style.png`](assets/input_picture_2_style.png)を`ComfyUI/input`へコピーしてください。LoRAは不要です。実生成結果は[`assets/output_lineless_no_lora.png`](assets/output_lineless_no_lora.png)です。
+サンプルと同じ入力を使う場合は、[`assets/input_picture_1_lineart.png`](assets/input_picture_1_lineart.png)と[`assets/input_picture_2_style.png`](assets/input_picture_2_style.png)を`ComfyUI/input`へコピーしてください。LoRAは不要です。LockPixelの生成結果は[`assets/output_lineless_no_lora.png`](assets/output_lineless_no_lora.png)、同条件で標準Conditioningを使った比較結果は[`assets/output_lineless_default_bad.png`](assets/output_lineless_default_bad.png)です。
 
 ## テスト
 
