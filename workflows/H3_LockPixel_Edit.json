@@ -22,7 +22,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            14
+            5
           ],
           "slot_index": 0
         }
@@ -482,45 +482,6 @@
       ]
     },
     {
-      "id": 12,
-      "type": "LoraLoaderModelOnly",
-      "pos": [
-        490,
-        0
-      ],
-      "size": [
-        360,
-        82
-      ],
-      "flags": {},
-      "order": 4,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "model",
-          "type": "MODEL",
-          "link": 14
-        }
-      ],
-      "outputs": [
-        {
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            5
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "LoraLoaderModelOnly"
-      },
-      "widgets_values": [
-        "H3I\\H3I_line2color_V4_000001400.safetensors",
-        1.0
-      ]
-    },
-    {
       "id": 13,
       "type": "LoadImage",
       "pos": [
@@ -595,7 +556,7 @@
     ],
     [
       5,
-      12,
+      1,
       0,
       7,
       0,
@@ -664,14 +625,6 @@
       10,
       0,
       "IMAGE"
-    ],
-    [
-      14,
-      1,
-      0,
-      12,
-      0,
-      "MODEL"
     ],
     [
       15,
