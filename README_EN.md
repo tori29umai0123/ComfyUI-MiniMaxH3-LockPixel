@@ -4,7 +4,7 @@
 
 A ComfyUI custom node for MiniMax-H3-Image that keeps Picture 1 at its native resolution and matches its spatial grid to the generated latent. It does not support p-h3-image or video models.
 
-![H3 LockPixel vs default Conditioning](x_lockpixel_comparison.png)
+![Lineless bucket-fill inputs, result, and alignment overlay](assets/x_lineless_workflow_result.png)
 
 ## Validation
 
@@ -45,6 +45,8 @@ Replace the Conditioning node in the official MiniMax-H3-Image edit template wit
 - [`H3_LockPixel_VAE_Probe.json`](workflows/H3_LockPixel_VAE_Probe.json): VAE round-trip comparison without CLIP or DiT
 
 Drop a JSON file onto the ComfyUI canvas, then select the model files and input images installed on your system.
+
+To reproduce the included sample, copy [`assets/input_picture_1_lineart.png`](assets/input_picture_1_lineart.png) and [`assets/input_picture_2_style.png`](assets/input_picture_2_style.png) into `ComfyUI/input`. No LoRA is required. The generated result is included as [`assets/output_lineless_no_lora.png`](assets/output_lineless_no_lora.png).
 
 ## Test
 

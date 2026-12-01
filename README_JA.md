@@ -4,7 +4,7 @@
 
 MiniMax-H3-ImageでPicture 1をリサイズせず、生成latentと同じ空間gridに固定するComfyUIカスタムノードです。p-h3-imageと動画モデルには対応していません。
 
-![H3 LockPixelと標準Conditioningの比較](x_lockpixel_comparison.png)
+![線なしバケツ塗りの入力・生成・位置確認](assets/x_lineless_workflow_result.png)
 
 ## 検証結果
 
@@ -45,6 +45,8 @@ ComfyUIを再起動してください。追加依存はありません。`MiniMa
 - [`H3_LockPixel_VAE_Probe.json`](workflows/H3_LockPixel_VAE_Probe.json): CLIP/DiTを使わないVAE往復比較
 
 JSONをComfyUIキャンバスへドロップし、モデル名と入力画像を環境に合わせて選び直してください。
+
+サンプルと同じ入力を使う場合は、[`assets/input_picture_1_lineart.png`](assets/input_picture_1_lineart.png)と[`assets/input_picture_2_style.png`](assets/input_picture_2_style.png)を`ComfyUI/input`へコピーしてください。LoRAは不要です。実生成結果は[`assets/output_lineless_no_lora.png`](assets/output_lineless_no_lora.png)です。
 
 ## テスト
 
